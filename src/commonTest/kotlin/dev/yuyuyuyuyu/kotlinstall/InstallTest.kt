@@ -45,9 +45,9 @@ class InstallTest {
         assertContains(
             outcome.output,
             Regex(
-                "==> Getting the source code of hello\n.*RUN: `git clone .*" +
-                    "==> Building hello\n.*RUN: `${Regex.escape(wrapperRun)} .*" +
-                    "==> Installing hello\n",
+                """==> Getting the source code of hello\n.*RUN: `git clone .*""" +
+                    """==> Building hello\n.*RUN: `${Regex.escape(wrapperRun)} .*""" +
+                    """==> Installing hello\n""",
                 RegexOption.DOT_MATCHES_ALL,
             ),
         )
@@ -577,9 +577,16 @@ class InstallTest {
         repository.write("settings.gradle.kts", settingsScript("hello"))
         repository.write(
             "build.gradle.kts",
-            "plugins {\n    kotlin(\"jvm\") version \"${setting("KOTLINSTALL_TEST_KOTLIN_VERSION")}\"\n" +
-                "    application\n}\n\n" +
-                "application {\n    mainClass = \"MainKt\"\n}\n",
+            buildString {
+                appendLine("plugins {")
+                appendLine("""    kotlin("jvm") version "${setting("KOTLINSTALL_TEST_KOTLIN_VERSION")}"""")
+                appendLine("    application")
+                appendLine("}")
+                appendLine()
+                appendLine("application {")
+                appendLine("""    mainClass = "MainKt"""")
+                appendLine("}")
+            },
         )
         repository.write("src/main/kotlin/Main.kt", mainFunction("main", "Hello!"))
         repository.wrapper()
@@ -593,8 +600,8 @@ class InstallTest {
         assertContains(
             outcome.error,
             Regex(
-                "Error: No Kotlin/Native executables for \\w+ were found\\. " +
-                    "Only Kotlin/Native executables can be installed\\.",
+                """Error: No Kotlin/Native executables for \w+ were found\. """ +
+                    """Only Kotlin/Native executables can be installed\.""",
             ),
         )
         assertEquals(Outcome(0, "", ""), sandbox.kotlinstall("list"))
@@ -655,7 +662,14 @@ class InstallTest {
         // Arrange
         val repository = sandbox.repository("hello")
         repository.program("Hello!")
-        repository.write("src/nativeMain/kotlin/Main.kt", "fun main() {\n    missing()\n}\n")
+        repository.write(
+            "src/nativeMain/kotlin/Main.kt",
+            buildString {
+                appendLine("fun main() {")
+                appendLine("    missing()")
+                appendLine("}")
+            },
+        )
         repository.commit()
 
         // Act

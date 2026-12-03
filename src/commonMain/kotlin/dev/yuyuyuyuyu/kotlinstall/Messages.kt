@@ -10,7 +10,10 @@ fun inform(message: Any) = println(message)
 fun announce(phase: String) {
     val title = "==> $phase"
     val rule = "=".repeat(title.length + 1)
-    println("\n$rule\n$title\n$rule")
+    println()
+    println(rule)
+    println(title)
+    println(rule)
 }
 
 fun printError(message: String) = echo(message, trailingNewline = true, error = true)

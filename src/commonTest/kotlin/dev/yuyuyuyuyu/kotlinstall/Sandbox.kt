@@ -17,7 +17,12 @@ fun listed(
     revision: String,
     source: String,
     vararg commands: String,
-) = "package:  $name\ncommands: ${commands.joinToString(", ")}\nsource:   $source\nrevision: ${revision.take(7)}"
+) = listOf(
+    "package:  $name",
+    "commands: ${commands.joinToString(", ")}",
+    "source:   $source",
+    "revision: ${revision.take(7)}",
+).joinToString("\n")
 
 class Sandbox {
     val root: Path =

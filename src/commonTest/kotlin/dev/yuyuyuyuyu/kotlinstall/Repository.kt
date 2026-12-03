@@ -36,8 +36,8 @@ class Repository(
             "build.gradle.kts",
             buildScript(
                 names.indices.joinToString("\n        ") { index ->
-                    "target.binaries.executable(\"command$index\") " +
-                        "{ baseName = \"${names[index]}\"; entryPoint = \"command$index\" }"
+                    """target.binaries.executable("command$index") """ +
+                        """{ baseName = "${names[index]}"; entryPoint = "command$index" }"""
                 },
             ),
         )
@@ -56,7 +56,14 @@ class Repository(
         baseName: String? = null,
     ): String {
         write("settings.gradle.kts", settingsScript(directory.name, commands.keys))
-        write("build.gradle.kts", "plugins {\n    $kotlinPlugin apply false\n}\n")
+        write(
+            "build.gradle.kts",
+            buildString {
+                appendLine("plugins {")
+                appendLine("    $kotlinPlugin apply false")
+                appendLine("}")
+            },
+        )
         commands.forEach { (name, message) ->
             val configuration = if (baseName == null) "()" else " { baseName = \"$baseName\" }"
             val binary = "target.binaries.executable$configuration"
@@ -137,7 +144,7 @@ val localSubmodules =
         "GIT_CONFIG_VALUE_0" to "always",
     )
 
-val kotlinPlugin: String get() = "kotlin(\"multiplatform\") version \"${setting("KOTLINSTALL_TEST_KOTLIN_VERSION")}\""
+val kotlinPlugin: String get() = """kotlin("multiplatform") version "${setting("KOTLINSTALL_TEST_KOTLIN_VERSION")}""""
 
 fun settingsScript(
     name: String?,
@@ -164,7 +171,7 @@ fun buildScript(
     appendLine("}")
     appendLine()
     appendLine("kotlin {")
-    appendLine("    listOf(macosArm64(), macosX64(), linuxX64(), mingwX64()).forEach { target ->")
+    appendLine("    listOf(macosArm64(), linuxX64(), mingwX64()).forEach { target ->")
     appendLine("        $binaries")
     appendLine("    }")
     appendLine("}")
@@ -173,4 +180,8 @@ fun buildScript(
 fun mainFunction(
     name: String,
     message: String,
-) = "fun $name() {\n    println(\"$message\")\n}\n"
+) = buildString {
+    appendLine("fun $name() {")
+    appendLine("""    println("$message")""")
+    appendLine("}")
+}

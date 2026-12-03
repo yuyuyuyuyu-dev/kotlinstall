@@ -65,7 +65,6 @@ fun target(): String {
     val arch = System.getProperty("os.arch")
     return when {
         os.startsWith("Mac") && arch in setOf("aarch64", "arm64") -> "macosArm64"
-        os.startsWith("Mac") && arch in setOf("x86_64", "amd64") -> "macosX64"
         os.startsWith("Linux") && arch in setOf("x86_64", "amd64") -> "linuxX64"
         windows && arch in setOf("x86_64", "amd64") -> "mingwX64"
         else -> throw Failure("Kotlin/Native cannot build programs on this host")
