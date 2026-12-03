@@ -29,7 +29,8 @@ actual fun writeGradle(
     project: Path,
 ) {
     FileSystem.SYSTEM.write(directory / "gradle") {
-        writeUtf8("#!/bin/sh\nexec sh '${project / "gradlew"}' \"\$@\"\n")
+        writeUtf8("#!/bin/sh\n")
+        writeUtf8("""exec sh '${project / "gradlew"}' "$@"""" + "\n")
     }
     launch(listOf("chmod", "755", (directory / "gradle").toString()), directory)
 }

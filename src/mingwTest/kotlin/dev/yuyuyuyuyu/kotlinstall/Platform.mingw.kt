@@ -54,7 +54,7 @@ actual fun writeGradle(
     project: Path,
 ) {
     FileSystem.SYSTEM.write(directory / "gradle.bat") {
-        writeUtf8("@call \"${project / "gradlew.bat"}\" %*\r\n")
+        writeUtf8("""@call "${project / "gradlew.bat"}" %*""" + "\r\n")
     }
 }
 
