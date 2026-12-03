@@ -164,7 +164,7 @@ fun buildScript(
     appendLine("}")
     appendLine()
     appendLine("kotlin {")
-    appendLine("    listOf(macosArm64(), macosX64(), linuxX64(), mingwX64()).forEach { target ->")
+    appendLine("    listOf(macosArm64(), linuxX64(), mingwX64()).forEach { target ->")
     appendLine("        $binaries")
     appendLine("    }")
     appendLine("}")

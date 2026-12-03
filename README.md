@@ -27,7 +27,7 @@ On Windows, it copies the result to `~/.kotlinstall/bin/<command name>.exe` inst
 
 ### Requirements
 
-- macOS, Linux, or Windows on x64
+- macOS on Apple silicon, or Linux or Windows on x64
 - Git
 - A JDK, which the installer script and `kotlinstall install` need to build programs. Tested with JDK 25.
 - Xcode, only on macOS. The Command Line Tools alone are not enough, because Kotlin/Native cannot build programs without Xcode.
