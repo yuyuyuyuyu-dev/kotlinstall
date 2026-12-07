@@ -40,10 +40,10 @@ kotlin {
             KonanTarget.MACOS_ARM64 -> macosArm64()
             KonanTarget.LINUX_X64 -> linuxX64()
             KonanTarget.MINGW_X64 -> mingwX64()
-            else -> error("Kotlin/Native cannot build kotlinstall on this host")
+            else -> error("Kotlin/Native cannot build kotoribin on this host")
         }
     host.binaries.executable {
-        entryPoint = "dev.yuyuyuyuyu.kotlinstall.main"
+        entryPoint = "dev.yuyuyuyuyu.kotoribin.main"
     }
 
     sourceSets {
@@ -59,12 +59,12 @@ kotlin {
         }
     }
 
-    val kotlinstall = host.binaries.getExecutable(NativeBuildType.RELEASE)
+    val kotoribin = host.binaries.getExecutable(NativeBuildType.RELEASE)
     tasks.withType<KotlinNativeTest>().configureEach {
-        dependsOn(kotlinstall.linkTaskProvider)
-        environment("KOTLINSTALL_TEST_EXECUTABLE", kotlinstall.outputFile.path)
-        environment("KOTLINSTALL_TEST_PROJECT", projectDir.path)
-        environment("KOTLINSTALL_TEST_KOTLIN_VERSION", getKotlinPluginVersion())
+        dependsOn(kotoribin.linkTaskProvider)
+        environment("KOTORIBIN_TEST_EXECUTABLE", kotoribin.outputFile.path)
+        environment("KOTORIBIN_TEST_PROJECT", projectDir.path)
+        environment("KOTORIBIN_TEST_KOTLIN_VERSION", getKotlinPluginVersion())
         outputs.upToDateWhen { false }
         testLogging {
             events(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)

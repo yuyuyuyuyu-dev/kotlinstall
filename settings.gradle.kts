@@ -1,4 +1,4 @@
-rootProject.name = "kotlinstall"
+rootProject.name = "kotoribin"
 
 dependencyResolutionManagement {
     repositories {
